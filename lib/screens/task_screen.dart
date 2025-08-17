@@ -8,7 +8,9 @@ class TaskScreen extends StatefulWidget {
 }
 
 class _TaskScreenState extends State<TaskScreen> {
-  List<bool> checkboxStatus = [false, false, false];
+  List<bool> checkboxStatus = [];
+  List<String> tasks = [];
+  String newTasksT = '';
 
   @override
   Widget build(BuildContext context) {
@@ -54,67 +56,110 @@ class _TaskScreenState extends State<TaskScreen> {
                   topRight: Radius.circular(20.0),
                 ),
               ),
-              child: ListView(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 30,
-                  vertical: 30,
-                ),
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        'Buy milk',
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
-                      Checkbox(
-                        value: checkboxStatus[0],
-                        onChanged: (value) {
-                          setState(() {
-                            checkboxStatus[0] = value!;
-                          });
-                        },
-                      ),
-                    ],
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        'Buy eggs',
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
-                      Checkbox(
-                        value: checkboxStatus[1],
-                        onChanged: (value) {
-                          setState(() {
-                            checkboxStatus[1] = value!;
-                          });
-                        },
-                      ),
-                    ],
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        'Buy bread',
-
-                        style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                          decoration: TextDecoration.lineThrough,
+              child: ListView.builder(
+                itemCount: tasks.length,
+                itemBuilder: (context, index) {
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 30.0,
+                      vertical: 10.0,
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          tasks[index],
+                          style: Theme.of(context).textTheme.bodySmall!
+                              .copyWith(
+                                decoration: checkboxStatus[index]
+                                    ? TextDecoration.lineThrough
+                                    : null,
+                              ),
                         ),
-                      ),
-                      Checkbox(
-                        value: checkboxStatus[2],
-                        onChanged: (value) {
-                          setState(() {
-                            checkboxStatus[2] = value!;
-                          });
-                        },
-                      ),
-                    ],
-                  ),
-                ],
+                        Checkbox(
+                          value: checkboxStatus[index],
+                          onChanged: (value) {
+                            setState(() {
+                              checkboxStatus[index] = value!;
+                            });
+                          },
+                        ),
+                      ],
+                    ),
+                  );
+                },
+                // child: ListView(
+                //   padding: const EdgeInsets.symmetric(
+                //     horizontal: 30,
+                //     vertical: 30,
+                //   ),
+                //   children: [
+                //     Row(
+                //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                //       children: [
+                //         Text(
+                //           'Buy milk',
+                //           style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                //             decoration: checkboxStatus[0]
+                //                 ? TextDecoration.lineThrough
+                //                 : null,
+                //           ),
+                //         ),
+                //         Checkbox(
+                //           value: checkboxStatus[0],
+                //           onChanged: (value) {
+                //             setState(() {
+                //               checkboxStatus[0] = value!;
+                //             });
+                //           },
+                //         ),
+                //       ],
+                //     ),
+                //     Row(
+                //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                //       children: [
+                //         Text(
+                //           'Buy eggs',
+                //           style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                //             decoration: checkboxStatus[1]
+                //                 ? TextDecoration.lineThrough
+                //                 : null,
+                //           ),
+                //         ),
+                //         Checkbox(
+                //           value: checkboxStatus[1],
+                //           onChanged: (value) {
+                //             setState(() {
+                //               checkboxStatus[1] = value!;
+                //             });
+                //           },
+                //         ),
+                //       ],
+                //     ),
+                //     Row(
+                //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                //       children: [
+                //         Text(
+                //           'Buy bread',
+
+                //           style: Theme.of(context).textTheme.bodySmall!.copyWith(
+                //             decoration: checkboxStatus[2]
+                //                 ? TextDecoration.lineThrough
+                //                 : null,
+                //           ),
+                //         ),
+                //         Checkbox(
+                //           value: checkboxStatus[2],
+                //           onChanged: (value) {
+                //             setState(() {
+                //               checkboxStatus[2] = value!;
+                //             });
+                //           },
+                //         ),
+                //       ],
+                //     ),
+                //   ],
+                // ),
               ),
             ),
           ),
@@ -144,6 +189,12 @@ class _TaskScreenState extends State<TaskScreen> {
                       ),
                     ),
                     TextField(
+                      textAlign: TextAlign.center,
+                      onChanged: (text) {
+                        setState(() {
+                          newTasksT = text;
+                        });
+                      },
                       style: TextStyle(color: Colors.black54, fontSize: 16.0),
                       autofocus: true,
                       decoration: InputDecoration(
@@ -157,7 +208,13 @@ class _TaskScreenState extends State<TaskScreen> {
                     ),
                     SizedBox(height: 20.0),
                     TextButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        setState(() {
+                          tasks.add(newTasksT);
+                          checkboxStatus.add(false);
+                        });
+                        Navigator.pop(context);
+                      },
                       style: TextButton.styleFrom(
                         backgroundColor: Colors.lightBlueAccent,
                         foregroundColor: Colors.white,
